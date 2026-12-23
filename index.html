@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黑神话 · 钟馗 | Black Myth ZhongKui</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="game-container">
+  <!-- Three.js 渲染画布由 main.js 动态插入 -->
+
+  <!-- ============ 游戏 HUD ============ -->
+  <div id="hud" class="hidden">
+    <!-- 左上：气血 / 气力 / 法力 -->
+    <div id="player-bars">
+      <div class="bar hp"><div class="fill" id="hp-fill"></div><div class="lag" id="hp-lag"></div></div>
+      <div class="bar stamina"><div class="fill" id="st-fill"></div></div>
+      <div class="bar mana"><div class="fill" id="mp-fill"></div></div>
+    </div>
+
+    <!-- 右下：法术槽 -->
+    <div id="spell-slots">
+      <div class="slot" id="slot-immobilize">
+        <div class="slot-icon">缚</div>
+        <div class="slot-key">Q</div>
+        <div class="slot-name">定身术</div>
+      </div>
+      <div class="slot" id="slot-gourd">
+        <div class="slot-icon">酒</div>
+        <div class="slot-key">R</div>
+        <div class="slot-name">饮葫芦</div>
+        <div class="slot-count" id="gourd-count">4</div>
+      </div>
+    </div>
+
+    <!-- 底部中央：Boss 血条 -->
+    <div id="boss-bar" class="hidden">
+      <div id="boss-name">千年鬼王 · 魍魉</div>
+      <div class="bar boss"><div class="lag" id="boss-lag"></div><div class="fill" id="boss-fill"></div></div>
+    </div>
+
+    <!-- 教学提示 -->
+    <div id="tip" class="hidden"></div>
+
+    <!-- 伤害数字层 -->
+    <div id="damage-layer"></div>
+
+    <!-- 受击红晕 / 低血量呼吸 -->
+    <div id="hit-vignette"></div>
+    <div id="low-hp-overlay"></div>
+
+    <!-- 闪身 / 招架等瞬时大字 -->
+    <div id="action-flash" class="hidden">闪 身</div>
+  </div>
+
+  <!-- 电影黑边 -->
+  <div id="letterbox-top" class="letterbox"></div>
+  <div id="letterbox-bottom" class="letterbox"></div>
+  <div id="skip-hint" class="hidden">按任意键跳过</div>
+
+  <!-- 中央叙事文字 -->
+  <div id="center-text" class="hidden"></div>
+
+  <!-- 黑场过渡 -->
+  <div id="fade-black"></div>
+
+  <!-- ============ 标题画面 ============ -->
+  <div id="title-screen">
+    <div class="title-frame">
+      <div class="title-tag">国产单机 · 动作冒险</div>
+      <h1 class="main-title"><span class="t-black">黑神话</span><span class="t-dot">·</span><span class="t-name">钟馗</span></h1>
+      <div class="title-sub">斩尽魍魉 · 直面天命</div>
+      <div class="title-en">BLACK MYTH · ZHONG KUI</div>
+      <div class="title-start" id="title-start">— 点击开始 —</div>
+      <div class="title-ops">
+        <span>WASD 移动</span><span>空格 翻滚</span><span>左键 轻剑</span>
+        <span>右键蓄力 重剑</span><span>Q 定身术</span><span>R 饮酒</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 死亡画面 ============ -->
+  <div id="death-screen" class="screen hidden">
+    <div class="screen-char red">死</div>
+    <div class="screen-quote">百鬼未除 · 壮志未酬</div>
+    <button class="screen-btn" id="btn-retry">再 战</button>
+  </div>
+
+  <!-- ============ 胜利画面 ============ -->
+  <div id="victory-screen" class="screen hidden">
+    <div class="screen-char gold">胜</div>
+    <div class="screen-quote">百鬼夜行 · 斩尽方休</div>
+    <div class="victory-stats" id="victory-stats"></div>
+    <button class="screen-btn" id="btn-again">再 战 一 场</button>
+  </div>
+
+  <!-- ============ 暂停画面 ============ -->
+  <div id="pause-screen" class="screen hidden">
+    <div class="screen-char">歇</div>
+    <div class="screen-quote">点击任意处 · 继续斩鬼</div>
+  </div>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/world.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/player.js"></script>
+<script src="js/wolves.js"></script>
+<script src="js/boss.js"></script>
+<script src="js/main.js"></script>
+<script src="js/selftest.js"></script>
+</body>
+</html>

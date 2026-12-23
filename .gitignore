@@ -1,0 +1,5 @@
+.zcode/
+minimax_h3.py
+shots/
+project.private.config.json
+*.png

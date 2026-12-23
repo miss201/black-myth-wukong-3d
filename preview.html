@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>黑风山·棍起 3D — 浏览器预览</title>
+<style>
+  html,body{margin:0;padding:0;background:#050608;overflow:hidden;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+  canvas{display:block;touch-action:none;}
+</style>
+</head>
+<body>
+<script>window.__MM_VIEWPORT = { w: 414, h: 736 };</script>
+<script src="lib/three.min.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/world.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/player.js"></script>
+<script src="js/wolves.js"></script>
+<script src="js/boss.js"></script>
+<script src="js/main.js"></script>
+<script src="js/selftest.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var q = new URLSearchParams(location.search);
+  var scene = q.get('scene');
+  if (!scene || scene === 'title' || location.search.includes('test=1')) return;
+  var g = window.game;
+  if (!g) return;
+  if (scene === 'tutorial') {
+    g._startGame();
+    g._skipCine();
+    setTimeout(function () {
+      if (g._cine) g._skipCine();
+      g._startTutorial();
+      g._tut.wave = 2; g._tut.t = 0;
+      g._spawnWolves([[-6, -2], [6, -2]]);
+    }, 900);
+  } else if (scene === 'boss') {
+    g._startGame();
+    g._skipCine();
+    setTimeout(function () {
+      if (g._cine) g._skipCine();
+      g._startTutorial();
+      g._clearWolves();
+      g.boss = new Boss(g);
+      g.boss.beginRise(function () {});
+      g._startBossFight();
+    }, 900);
+  } else if (scene === 'victory') {
+    g._startGame();
+    g._skipCine();
+    setTimeout(function () {
+      if (g._cine) g._skipCine();
+      g._startTutorial();
+      g.hud.fadeVal = 0;
+      g.hud.setScreen('victory', '1分44秒降妖 · 3次受创 · 2口葫芦');
+      g.hud.showHud(false);
+    }, 900);
+  }
+});
+</script>
+</body>
+</html>
