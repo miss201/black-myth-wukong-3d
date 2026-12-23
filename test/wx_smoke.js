@@ -102,5 +102,17 @@ ok('松「蓄」触发抬手边沿', g.input.edges.attackRUp === true);
 g._loop();
 ok('主循环无异常执行', g._lastFrame > 0);
 
+// 微信 WebGL1 着色器兼容：场景不得有依赖 dFdx 的 Standard/Physical 材质
+let stdCount = 0, phongCount = 0;
+g.scene.traverse(o => {
+  const mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+  for (const m of mats) {
+    if (m.isMeshStandardMaterial || m.isMeshPhysicalMaterial) stdCount++;
+    if (m.isMeshPhongMaterial) phongCount++;
+  }
+});
+ok('无 dFdx 依赖的 MeshStandardMaterial', stdCount === 0, 'std=' + stdCount + ' phong=' + phongCount);
+ok('兼容材质已生效', phongCount > 20, 'phong=' + phongCount);
+
 console.log('\n微信冒烟 ' + pass + '/' + pass + ' 全过');
 process.exit(0);

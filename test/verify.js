@@ -7,8 +7,23 @@ const ROOT = 'E:/Henry/black-myth-wukong-3d';
 const SHOTS = path.join(ROOT, 'shots');
 if (!fs.existsSync(SHOTS)) fs.mkdirSync(SHOTS);
 
-async function shot(browser, name, query, waitMs) {
+async function shot(browser, name, query, waitMs, forceWebGL1) {
   const page = await browser.newPage({ viewport: { width: 414, height: 736 }, deviceScaleFactor: 1 });
+  if (forceWebGL1) {
+    // 模拟微信开发者工具：无 WebGL2、无 OES_standard_derivatives
+    await page.addInitScript(() => {
+      const orig = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, attrs) {
+        if (type === 'webgl2') return null;
+        const ctx = orig.call(this, type, attrs);
+        if (ctx && type === 'webgl') {
+          const ge = ctx.getExtension.bind(ctx);
+          ctx.getExtension = name => (name === 'OES_standard_derivatives' ? null : ge(name));
+        }
+        return ctx;
+      };
+    });
+  }
   const errs = [];
   page.on('pageerror', e => errs.push(e.message.split('\n')[0]));
   page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 160)); });
@@ -76,6 +91,8 @@ async function runTest(browser) {
       await shot(browser, 'title', '?scene=title', 1200);
       await shot(browser, 'tutorial', '?scene=tutorial', 1400);
       await shot(browser, 'boss', '?scene=boss', 1600);
+    } else if (mode === 'webgl1') {
+      await shot(browser, 'webgl1_boss', '?scene=boss', 1600, true);
     } else {
       await runTest(browser);
     }

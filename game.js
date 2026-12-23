@@ -15,6 +15,7 @@ if (typeof wx !== 'undefined') {
   };
 }
 G.THREE = require('./lib/three.min.js');
+require('./js/compat.js');
 require('./js/audio.js');
 require('./js/effects.js');
 require('./js/combat.js');

@@ -63,6 +63,7 @@
 ├── preview.html       浏览器预览（真机代码）
 ├── index.html         桌面键鼠版
 ├── js/
+│   ├── compat.js      微信 WebGL1 着色器兼容（规避 dFdx / OES_standard_derivatives）
 │   ├── main.js        状态机 + 微信/浏览器双输入 + HUD 覆盖层
 │   ├── wx-entry.js    微信启动：双 canvas
 │   ├── player.js      天命人：模型、状态机、连招
